@@ -586,6 +586,9 @@ function vInfo(){
 function vDocs(){
   let h=top('訂房確認信・收據・票券','單據');
   if(noKey)return h;
+  // 我的單據（入境 QR Code 等）：放最上面，機場一打開就看得到；只存在這支手機
+  {const M=[...MY].sort(mySort),nm=d=>d.title||PK[d.kind]||'我的單據';
+  h+='<div class="sh"><h2>我的單據</h2><button type="button" data-act="myup">＋ 上傳</button></div><div class="card dgs"><section class="dg"><div class="dgh"><b class="priv">'+lock+'只有你看得到</b><small>存在這支手機・離線可開</small></div><div class="docs">'+M.map(d=>'<button type="button" class="doc" data-doc="'+esc(d.id)+'" data-g="my" aria-label="'+esc(nm(d))+'"><i style="'+thumb(d)+'">'+(d.type==='pdf'&&!d.thumb?'PDF':'')+'</i><b>'+esc(nm(d))+'</b></button>').join('')+(M.length?'':'<button type="button" class="doc up" data-act="myup" aria-label="上傳入境 QR Code"><i>'+plus+'</i><b>入境 QR Code</b></button>')+'</div></section></div>'}
   const D=[...S.docs].sort(dSort),ks=KO.filter(k=>D.some(d=>dKind(d)===k));
   if(dk!=='all'&&!ks.includes(dk))dk='all';
   h+='<div class="sh"><h2>全部單據</h2>'+(can()?'<button type="button" data-act="up">＋ 上傳</button>':'')+'</div>';
